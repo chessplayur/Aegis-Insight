@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Insight - Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #00d4ff;
+        }
+
+        h1 {
+            color: #00d4ff;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .nav-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .section {
+            background: rgba(15, 20, 45, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #00ffff;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        code {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00ff7f;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .step-box {
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #00ffff);
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .feature-card h4 {
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.95em;
+            color: #aaa;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #00ffff);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .info-box {
+            background: rgba(0, 200, 100, 0.1);
+            border: 1px solid rgba(0, 200, 100, 0.3);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .info-box strong {
+            color: #00ff7f;
+        }
+
+        .warning-box {
+            background: rgba(255, 200, 0, 0.1);
+            border: 1px solid rgba(255, 200, 0, 0.3);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box strong {
+            color: #ffff00;
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(0, 212, 255, 0.2);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚔️ Aegis Insight Tutorial</h1>
+            <p>Master the Platform for Gaming Performance Analysis</p>
+            <div class="nav-links">
+                <a href="dashboard.html">← Back to Dashboard</a>
+            </div>
+        </header>
+
+        <!-- Getting Started -->
+        <div class="section">
+            <h2>🚀 Getting Started</h2>
+            <p>Aegis Insight is a rule-based ML platform that analyzes your gaming videos and provides coaching insights. Follow this tutorial to get started.</p>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>✅ Backend is running (http://localhost:8000)</li>
+                <li>✅ Video file in MP4, WebM, or AVI format</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>💡 Tip:</strong> Don't have a video? Download our example video below and use it to test the platform!
+            </div>
+        </div>
+
+        <!-- Download Example -->
+        <div class="section">
+            <h2>📥 Download Example Video</h2>
+            <p>We've created a sample gaming video for you to test the platform. This video contains typical gaming scenarios that our system can analyze:</p>
+            
+            <ul>
+                <li>Player movement and positioning</li>
+                <li>Object detection (items, enemies, environment)</li>
+                <li>Crosshair tracking and accuracy</li>
+                <li>Rapid scene transitions</li>
+            </ul>
+
+            <p style="margin-top: 25px;">
+                <a href="example_gameplay.mp4" class="download-btn">⬇️ Download Example Video (7MB)</a>
+            </p>
+
+            <div class="warning-box">
+                <strong>⚠️ Note:</strong> The download button will only work after you run the setup script. The video will be in the <code>frontend/</code> folder.
+            </div>
+        </div>
+
+        <!-- Step-by-Step Guide -->
+        <div class="section">
+            <h2>📋 Step-by-Step Guide</h2>
+
+            <div class="step-box">
+                <span class="step-number">1</span>
+                <strong>Open the Dashboard</strong>
+                <p>Go to <a href="dashboard.html" style="color: #00d4ff;">dashboard.html</a> in your browser. You should see the main interface with upload area on the left.</p>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">2</span>
+                <strong>Check Backend Status</strong>
+                <p>Look for the green status indicator at the top showing "✓ Backend Connected". If it's red, make sure the backend is running on port 8000.</p>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">3</span>
+                <strong>Upload Your Video</strong>
+                <p>Click "Select File" button or drag-and-drop a video file into the upload area. Supported formats: MP4, WebM, AVI.</p>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">4</span>
+                <strong>Wait for Processing</strong>
+                <p>The backend will process your video through multiple stages:
+                <ul style="margin-top: 10px;">
+                    <li>📤 Video normalization (1080p@60fps)</li>
+                    <li>🔍 5fps event detection</li>
+                    <li>🎯 60fps deep analysis with YOLO</li>
+                    <li>⏱️ Temporal modeling</li>
+                    <li>📋 Rule-based coaching generation</li>
+                </ul>
+                </p>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">5</span>
+                <strong>View Results</strong>
+                <p>Once complete, scroll down to see:
+                <ul style="margin-top: 10px;">
+                    <li>📊 Performance metrics (accuracy, reaction time, issues)</li>
+                    <li>📋 Rule-based coaching insights (mechanics, positioning, economy, game-sense)</li>
+                    <li>📈 Detailed analysis data</li>
+                </ul>
+                </p>
+            </div>
+
+            <div class="step-box">
+                <span class="step-number">6</span>
+                <strong>Analyze Multiple Videos</strong>
+                <p>Click on any video in "Recent Videos" section to reload its analysis. Upload more videos to compare results.</p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="section">
+            <h2>✨ Platform Features</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🎯 Object Detection</h4>
+                    <p>YOLO v8 detects players, enemies, items, and environmental objects at 60fps for deep analysis.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎨 Video Normalization</h4>
+                    <p>Automatically converts any video to 1080p@60fps for consistent analysis across all games.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Performance Metrics</h4>
+                    <p>Calculates accuracy, reaction time, positioning quality, and crosshair alignment.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📋 Rule-Based Coaching</h4>
+                    <p>Rule-based analysis generates personalized insights in mechanics, positioning, economy, and game strategy.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⏱️ Temporal Analysis</h4>
+                    <p>Transformer models analyze sequences to identify patterns in player behavior over time.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🌐 Multi-Game Support</h4>
+                    <p>Designed to work with any competitive game (Valorant, CS2, Overwatch, etc).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Understanding Results -->
+        <div class="section">
+            <h2>🧠 Understanding Your Results</h2>
+
+            <h3>Performance Metrics</h3>
+            <ul>
+                <li><strong>Accuracy:</strong> Percentage of shots that hit the target. Higher is better (80%+ is excellent).</li>
+                <li><strong>Reaction Time:</strong> Average milliseconds from stimulus to response. Lower is better (<200ms is professional level).</li>
+                <li><strong>Crosshair Issues:</strong> Count of suboptimal crosshair placement moments detected.</li>
+                <li><strong>Position Issues:</strong> Count of poor positioning decisions (too exposed, wrong angles, etc).</li>
+            </ul>
+
+            <h3>Rule-Based Coaching Insights</h3>
+            <p>Each insight is categorized and includes:</p>
+            <ul>
+                <li><strong>Category:</strong> Mechanics, Positioning, Economy, or Game-Sense</li>
+                <li><strong>Title:</strong> Specific aspect being analyzed</li>
+                <li><strong>Description:</strong> What was observed</li>
+                <li><strong>Tips:</strong> Actionable recommendations to improve</li>
+            </ul>
+
+            <h3>Example Insight</h3>
+            <div style="background: rgba(0, 212, 255, 0.05); border-left: 4px solid #00ffff; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                <p><strong>Category:</strong> Positioning</p>
+                <p><strong>Title:</strong> Over-Peeking Tendency</p>
+                <p><strong>Description:</strong> Detected 7 instances of exposing yourself to multiple angles without support.</p>
+                <p><strong>Tips:</strong> Play with teammates, use cover, hold single angles when alone.</p>
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="section">
+            <h2>🔧 Troubleshooting</h2>
+
+            <h3>❌ "Backend Offline"</h3>
+            <p>The dashboard can't connect to the backend server.</p>
+            <ul>
+                <li>Make sure the backend is running: <code>python -m uvicorn app.main:app --reload --port 8000</code></li>
+                <li>Check that no other app is using port 8000</li>
+                <li>Try refreshing the page</li>
+            </ul>
+
+            <h3>❌ "Upload Failed"</h3>
+            <p>Video upload didn't complete successfully.</p>
+            <ul>
+                <li>Check file format (must be MP4, WebM, or AVI)</li>
+                <li>Check file size (test with videos under 100MB first)</li>
+                <li>Ensure backend has disk space</li>
+            </ul>
+
+            <h3>❌ "Processing Timed Out"</h3>
+            <p>Analysis took longer than 5 minutes to complete.</p>
+            <ul>
+                <li>Try with a shorter video (under 5 minutes)</li>
+                <li>Check backend logs for errors</li>
+                <li>Ensure sufficient disk space and RAM (torch/YOLO need GPU or 8GB+ RAM)</li>
+            </ul>
+
+            <h3>❌ No Coaching Insights Shown</h3>
+            <p>Analysis completed but insights are missing.</p>
+            <ul>
+                <li>Check backend logs for processing errors</li>
+                <li>Verify the analysis completed successfully</li>
+                <li>Try refreshing the page</li>
+            </ul>
+        </div>
+
+        <!-- API Reference -->
+        <div class="section">
+            <h2>🔌 API Reference</h2>
+            <p>Advanced users can interact with the backend directly using the interactive API documentation:</p>
+            <p>
+                <a href="http://localhost:8000/docs" class="download-btn">📚 View API Docs (Swagger UI)</a>
+            </p>
+
+            <h3>Main Endpoints</h3>
+            <ul>
+                <li><code>POST /api/v1/video/upload</code> - Upload a video file</li>
+                <li><code>GET /api/v1/video/job/{job_id}</code> - Check processing status</li>
+                <li><code>GET /api/v1/analysis/{clip_id}</code> - Get analysis results</li>
+                <li><code>GET /api/v1/insights/{clip_id}</code> - Get rule-based coaching insights</li>
+                <li><code>GET /api/v1/health</code> - Check backend health</li>
+            </ul>
+        </div>
+
+        <!-- Tips -->
+        <div class="section">
+            <h2>💡 Pro Tips</h2>
+            <ul>
+                <li>🎯 <strong>Start Small:</strong> Upload 30-second gameplay clips first to understand the system before analyzing full matches.</li>
+                <li>🔄 <strong>Compare Results:</strong> Upload the same scenario from different games to see improvement over time.</li>
+                <li>📊 <strong>Focus on Insights:</strong> The rule-based coaching insights are the most actionable part of the analysis.</li>
+                <li>🎮 <strong>Multiple Angles:</strong> Upload different perspectives (first-person, replay, etc) for comprehensive analysis.</li>
+                <li>⏱️ <strong>Segment Gameplay:</strong> Split long matches into rounds or key moments for targeted feedback.</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(0, 212, 255, 0.2);">
+            <p>Ready to improve your gaming? <a href="dashboard.html" style="color: #00d4ff; text-decoration: none;">Go to Dashboard →</a></p>
+            <p style="margin-top: 15px; color: #666; font-size: 0.9em;">⚔️ Aegis Insight • Multi-modal ML Platform for Gaming Performance Analysis</p>
+        </div>
+    </div>
+</body>
+</html>

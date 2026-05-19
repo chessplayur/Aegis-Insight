@@ -1,0 +1,56 @@
+version: '1.0'
+name: Aegis Insight
+description: Multi-modal ML platform for gaming performance analysis
+
+services:
+  backend:
+    name: FastAPI Backend
+    port: 8000
+    status: Ready to configure
+    
+  frontend:
+    name: React Dashboard
+    port: 3000
+    status: Ready to configure
+    
+  database:
+    name: PostgreSQL
+    port: 5432
+    status: Optional (use SQLite for dev)
+
+models:
+  yolo:
+    name: YOLOv8m Object Detection
+    status: Integration ready
+    path: models/yolov8m.pt
+    
+  transformer:
+    name: Transformer Sequence Modeling
+    status: Integration ready
+    path: models/temporal_transformer.pt
+
+integrations:
+  groq:
+    name: Groq AI LLM
+    status: Ready (configure API key)
+    models:
+      - mixtral-8x7b-32768 (recommended)
+      - llama2-70b-4096
+      
+  pinecone:
+    name: Vector Database
+    status: Optional (for pro-player comparison)
+
+documentation:
+  setup: docs/SETUP.md
+  api: docs/API.md
+  architecture: docs/ARCHITECTURE.md
+  roadmap: docs/ROADMAP.md
+  contributing: CONTRIBUTING.md
+
+quick_start: |
+  1. cd backend && pip install -r requirements.txt
+  2. cp .env.example .env (configure API keys)
+  3. python -m uvicorn app.main:app --reload
+  4. cd frontend && npm install && npm start
+  5. Open http://localhost:3000
